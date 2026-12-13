@@ -1,5 +1,11 @@
 # Solstice Labyrinth
 
+[![make.fun · best-maze-game-20261212-1200](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/wwwaang3/makefun-maze-solstice-labyrinth/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/wwwaang3/makefun-maze-solstice-labyrinth/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+
+Entered for the [Make the best maze game](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200) bounty on make.fun.
+
 **Solstice Labyrinth** is a zero-dependency, offline-ready HTML5 2.5D textured raycasted first-person maze game paired with a live illuminated parchment cartography automap.
 
 Navigate three escalating architectural Wings of an ancient celestial observatory, attune the Sun Seals, operate Bronze Sluice Gates, breach 1-tile stone partitions with **Prism Phase**, trace corridors with the **Aether Compass**, avoid patrolling **Bronze Sentinels**, and unlock the **Astrolabe Exit Archway**.
