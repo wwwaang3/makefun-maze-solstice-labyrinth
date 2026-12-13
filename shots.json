@@ -1,0 +1,22 @@
+[
+  {
+    "name": "01-cover.jpg",
+    "wing": 1,
+    "label": "Wing I · Sunlit Atrium — Golden limestone crossroads with Aether Compass trail and illuminated parchment automap"
+  },
+  {
+    "name": "02-cloister-phase.jpg",
+    "wing": 2,
+    "label": "Wing II · Tidewater Cloister — Cyan Prism Phase wall breach, patrolling Bronze Sentinel sight-cone, and scarlet Chalk signet"
+  },
+  {
+    "name": "03-folio-blueprint.jpg",
+    "wing": 3,
+    "label": "Wing III · Illuminated Architect's Folio — Full 23x23 parchment blueprint overlay with compass rose and Exit Open beacon"
+  },
+  {
+    "name": "04-victory.jpg",
+    "wing": 3,
+    "label": "Wing III · Astrolabe Ascended — Victory Cartographer's Ledger comparing player route against optimal BFS route"
+  }
+]

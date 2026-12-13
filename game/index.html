@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice Labyrinth — 2.5D Observatory Maze &amp; Cartography</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app-shell" data-wing="1" data-screen="play">
+    <header id="topbar">
+      <div class="brand-cluster">
+        <span class="brand-emblem" aria-hidden="true">&#10022;</span>
+        <div class="brand-titles">
+          <h1 class="brand-name">SOLSTICE LABYRINTH</h1>
+          <div class="brand-sub">
+            <span id="wing-badge" class="badge-wing">WING I · SUNLIT ATRIUM</span>
+            <span id="seed-badge" class="badge-seed">SEED #2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" aria-label="Expedition Telemetry">
+        <div class="stat-pill">
+          <span class="stat-label">TIME</span>
+          <span id="stat-time" class="stat-value">00:00</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">STEPS / PAR</span>
+          <span id="stat-steps" class="stat-value">0 / 48</span>
+        </div>
+        <div class="stat-pill stat-pill-gold">
+          <span class="stat-label">SEALS</span>
+          <span id="stat-seals" class="stat-value">0 / 2</span>
+        </div>
+        <div class="stat-pill stat-pill-crimson">
+          <span class="stat-label">PENALTIES</span>
+          <span id="stat-penalties" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill stat-pill-emerald">
+          <span class="stat-label">MAPPED</span>
+          <span id="stat-mapped" class="stat-value">0%</span>
+        </div>
+      </div>
+
+      <nav class="action-strip" aria-label="Expedition Controls">
+        <button id="btn-folio" class="brass-btn" type="button" title="Toggle Architect's Folio [M]">Folio [M]</button>
+        <button id="btn-restart" class="brass-btn" type="button" title="Restart Current Seed [R]">Restart</button>
+        <button id="btn-new-seed" class="brass-btn" type="button" title="Generate New Seed [N]">New Seed</button>
+        <button id="btn-audio" class="brass-btn" type="button" title="Toggle Procedural Audio">Audio: Off</button>
+      </nav>
+    </header>
+
+    <main id="stage-layout">
+      <section id="viewport-pane" aria-label="First-Person 2.5D Maze View">
+        <canvas id="viewport-3d" width="900" height="672"></canvas>
+
+        <div id="viewport-hud-top">
+          <div id="gate-status" class="status-banner status-sealed">
+            <span class="status-dot"></span>
+            <span id="gate-status-text">SUN SEALS 0/2 — ASTROLABE SEALED</span>
+          </div>
+          <div id="wing-progress-tag" class="wing-counter">WING 1 OF 3 · 15×15</div>
+        </div>
+
+        <div id="echo-cue" class="echo-banner hidden">
+          <span class="echo-icon">&#9672;</span>
+          <span id="echo-cue-text">DEAD-END ECHO · SEALED ALCOVE AHEAD</span>
+        </div>
+
+        <div id="tool-belt" aria-label="Tactical Tools">
+          <button id="tool-compass" class="tool-pill" type="button">
+            <span class="tool-key">SPACE</span>
+            <span class="tool-name">Aether Compass</span>
+            <span id="tool-compass-state" class="tool-state">READY</span>
+          </button>
+          <button id="tool-prism" class="tool-pill" type="button">
+            <span class="tool-key">E</span>
+            <span class="tool-name">Prism Phase</span>
+            <span id="tool-prism-state" class="tool-state">2 CHARGES</span>
+          </button>
+          <button id="tool-chalk" class="tool-pill" type="button">
+            <span class="tool-key">C</span>
+            <span class="tool-name">Chalk ×/◆</span>
+            <span id="tool-chalk-state" class="tool-state">ETCH WALL</span>
+          </button>
+          <div class="controls-hint">WASD Move · Drag Look · Click Map</div>
+        </div>
+      </section>
+
+      <aside id="folio-pane" aria-label="Illuminated Parchment Cartography Automap">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">CARTOGRAPHER'S FOLIO</div>
+            <div id="folio-wing-title" class="folio-subtitle">Wing I · Sunlit Atrium</div>
+          </div>
+          <div class="mapped-meter">
+            <span id="folio-mapped-pct" class="mapped-pct">0%</span>
+            <div class="mapped-bar-track">
+              <div id="mapped-progress-fill" class="mapped-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="parchment-frame">
+          <canvas id="map-canvas" width="348" height="348"></canvas>
+        </div>
+
+        <div class="folio-legend">
+          <div class="legend-item"><span class="sym sym-seal">&#9670;</span> Sun Seal</div>
+          <div class="legend-item"><span class="sym sym-exit">&#10022;</span> Astrolabe Exit</div>
+          <div class="legend-item"><span class="sym sym-prism">&#9672;</span> Prism Rift</div>
+          <div class="legend-item"><span class="sym sym-sentinel">&#9650;</span> Sentinel</div>
+          <div class="legend-item"><span class="sym sym-sluice">&#9644;</span> Sluice Gate</div>
+          <div class="legend-item"><span class="sym sym-chalk">&times;</span> Chalk Mark</div>
+        </div>
+
+        <div class="log-panel">
+          <div class="log-heading">EXPEDITION LOG</div>
+          <ul id="expedition-log" class="log-list"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <section id="blueprint-modal" class="overlay-modal hidden" aria-label="Full Architect's Blueprint Folio">
+      <div class="blueprint-sheet">
+        <div class="blueprint-header">
+          <div>
+            <div class="folio-kicker">ILLUMINATED ARCHITECT'S FOLIO</div>
+            <h2 id="blueprint-title" class="blueprint-title">Wing III · Obsidian Orrery — Survey Blueprint</h2>
+          </div>
+          <div class="blueprint-meta">
+            <span id="blueprint-stats" class="blueprint-stats"></span>
+            <button id="btn-close-folio" class="brass-btn" type="button">Return [M]</button>
+          </div>
+        </div>
+        <div class="blueprint-canvas-wrap">
+          <canvas id="blueprint-canvas" width="1120" height="530"></canvas>
+        </div>
+        <div class="blueprint-footer">
+          <span>Amber Path: Your Steps · Gold Dotted: Aether Compass · Emerald Beacon: Astrolabe Exit · Cyan Arch: Prism Breach · Crimson Wedge: Sentinel Gaze</span>
+          <span>Click any adjacent discovered tile on the side map to step</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="victory-modal" class="overlay-modal hidden" aria-label="Victory Cartographer's Ledger">
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <div>
+            <div class="folio-kicker">EXPEDITION COMPLETE · SOLSTICE ALIGNED</div>
+            <h2 class="ledger-title">Cartographer's Ledger</h2>
+          </div>
+          <div class="grade-medallion">
+            <span class="grade-label">GRADE</span>
+            <span id="ledger-grade" class="grade-letter">A</span>
+          </div>
+        </div>
+
+        <div class="ledger-body">
+          <div class="ledger-map-col">
+            <div class="ledger-map-caption">
+              <span><strong>Final Wing Route Comparison</strong></span>
+              <span class="route-key"><i class="key-amber"></i> Your Route &nbsp; <i class="key-emerald"></i> Optimal BFS</span>
+            </div>
+            <div class="parchment-frame ledger-frame">
+              <canvas id="victory-map-canvas" width="440" height="410"></canvas>
+            </div>
+          </div>
+
+          <div class="ledger-stats-col">
+            <div id="ledger-summary" class="ledger-summary-grid"></div>
+            <table class="splits-table">
+              <thead>
+                <tr>
+                  <th>Wing</th>
+                  <th>Time</th>
+                  <th>Steps / Par</th>
+                  <th>Penalties</th>
+                  <th>Mapped</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-splits"></tbody>
+            </table>
+            <div class="ledger-actions">
+              <button id="btn-victory-new" class="brass-btn brass-btn-primary" type="button">New Expedition</button>
+              <button id="btn-victory-replay" class="brass-btn" type="button">Replay Seed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
